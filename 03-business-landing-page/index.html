@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Bean — Neighborhood Coffee Roasters</title>
+<meta name="description" content="Small-batch coffee, fresh pastries and a quiet place to work. Reserve a table online.">
+<style>
+  :root{--bg:#faf6f1;--ink:#2b1d14;--muted:#6f5b4b;--accent:#b5562b;--card:#fff;--line:#eadfd3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(250,246,241,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.2rem;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:24px;list-style:none}
+  nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+  nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .hero{padding:88px 20px 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin-bottom:18px}
+  .hero p{color:var(--muted);font-size:1.1rem;margin-bottom:28px;max-width:34ch}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{aspect-ratio:4/5;border-radius:28px;background:
+      radial-gradient(circle at 30% 30%,#e9b98f 0 18%,transparent 19%),
+      radial-gradient(circle at 70% 65%,#7a3e1d 0 22%,transparent 23%),
+      linear-gradient(160deg,#d98a55,#5a2b12);box-shadow:0 30px 60px -30px rgba(43,29,20,.5)}
+  section{padding:72px 0}
+  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
+  .lead{color:var(--muted);margin-bottom:36px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .card h3{margin-bottom:6px}
+  .price{color:var(--accent);font-weight:700}
+  .menu-row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:10px 0}
+  .quote{font-style:italic}
+  .quote footer{margin-top:12px;font-style:normal;color:var(--muted);font-size:.95rem}
+  .book{background:var(--ink);color:#f5ebe0;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .book p{color:#cdb9a6}
+  form{display:grid;gap:14px}
+  label{font-size:.9rem;color:#e7d6c4}
+  input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #5b4637;background:#3a2a1f;color:#fff;font-size:1rem;margin-top:4px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #msg{min-height:1.4em;color:#ffcf9e;font-weight:600}
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  footer.site{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media (max-width:820px){
+    nav ul{display:none}
+    .hero{grid-template-columns:1fr;padding:32px 20px 48px;gap:28px}
+    .hero-art{aspect-ratio:16/10;order:-1}
+    .grid3,.info{grid-template-columns:1fr}
+    .book{grid-template-columns:1fr;padding:28px 22px}
+    .row2{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <div class="logo">Ember <span>&amp;</span> Bean</div>
+    <ul><li><a href="#menu">Menu</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Visit</a></li></ul>
+    <a class="btn" href="#book">Reserve</a>
+  </nav></div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Small-batch coffee, roasted down the street.</h1>
+      <p>Fresh pastries every morning, fast Wi-Fi and a quiet corner to get work done.</p>
+      <div class="actions"><a class="btn" href="#book">Reserve a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of coffee beans"></div>
+  </div>
+
+  <section id="why" class="reveal"><div class="wrap">
+    <h2>Why people stay</h2>
+    <p class="lead">Three things we never compromise on.</p>
+    <div class="grid3">
+      <div class="card"><h3>Roasted weekly</h3><p>Beans roasted in-house every Monday, so every cup tastes fresh.</p></div>
+      <div class="card"><h3>Baked at 6 a.m.</h3><p>Croissants, banana bread and cookies made from scratch daily.</p></div>
+      <div class="card"><h3>Built for focus</h3><p>Power outlets at every table, fast Wi-Fi and calm music.</p></div>
+    </div>
+  </div></section>
+
+  <section id="menu" class="reveal"><div class="wrap">
+    <h2>Menu favorites</h2>
+    <p class="lead">Full menu available in store.</p>
+    <div class="grid3">
+      <div class="card"><h3>Coffee</h3>
+        <div class="menu-row"><span>Espresso</span><span class="price">$2.50</span></div>
+        <div class="menu-row"><span>Flat white</span><span class="price">$3.80</span></div>
+        <div class="menu-row"><span>Cold brew</span><span class="price">$4.20</span></div></div>
+      <div class="card"><h3>Tea &amp; more</h3>
+        <div class="menu-row"><span>Matcha latte</span><span class="price">$4.50</span></div>
+        <div class="menu-row"><span>Chai</span><span class="price">$3.90</span></div>
+        <div class="menu-row"><span>Hot chocolate</span><span class="price">$3.50</span></div></div>
+      <div class="card"><h3>Bakery</h3>
+        <div class="menu-row"><span>Butter croissant</span><span class="price">$2.80</span></div>
+        <div class="menu-row"><span>Banana bread</span><span class="price">$3.20</span></div>
+        <div class="menu-row"><span>Choc chip cookie</span><span class="price">$2.20</span></div></div>
+    </div>
+  </div></section>
+
+  <section id="reviews" class="reveal"><div class="wrap">
+    <h2>What regulars say</h2>
+    <p class="lead">Sample reviews for this demo site.</p>
+    <div class="grid3">
+      <blockquote class="card quote">"Best flat white in the neighborhood, and they remember my order."<footer>— Sample customer</footer></blockquote>
+      <blockquote class="card quote">"My favorite place to work for a few hours. Quiet and friendly."<footer>— Sample customer</footer></blockquote>
+      <blockquote class="card quote">"The croissants sell out by 10. Come early!"<footer>— Sample customer</footer></blockquote>
+    </div>
+  </div></section>
+
+  <section id="book" class="reveal"><div class="wrap">
+    <div class="book">
+      <div>
+        <h2>Reserve a table</h2>
+        <p>Groups up to 8. We'll confirm by message within an hour during opening times.</p>
+      </div>
+      <form id="bookForm" novalidate>
+        <div><label for="name">Name</label><input id="name" required minlength="2" autocomplete="name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" required pattern="[+0-9 ()\-]{7,20}" autocomplete="tel"></div>
+        <div class="row2">
+          <div><label for="date">Date</label><input id="date" type="date" required></div>
+          <div><label for="time">Time</label><input id="time" type="time" min="07:00" max="20:00" required></div>
+        </div>
+        <div><label for="guests">Guests</label>
+          <select id="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+          </select></div>
+        <button class="btn" type="submit">Send request</button>
+        <div id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div></section>
+
+  <section id="visit" class="reveal"><div class="wrap">
+    <h2>Visit us</h2>
+    <div class="info">
+      <div class="card"><h3>Address</h3><p>123 Example Street<br>District 1</p></div>
+      <div class="card"><h3>Hours</h3><p>Mon–Fri 7:00–20:00<br>Sat–Sun 8:00–18:00</p></div>
+      <div class="card"><h3>Contact</h3><p>hello@example.com<br>+00 000 000 000</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="site"><div class="wrap">Demo website for a fictional café. © Ember &amp; Bean.</div></footer>
+
+<script>
+  // Reveal sections on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Booking form: client-side validation (connect to email/Google Sheets/CRM in a real project)
+  const form = document.getElementById('bookForm'), msg = document.getElementById('msg');
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  document.getElementById('date').min = today.toISOString().slice(0, 10);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { msg.textContent = 'Please fill in name, a valid phone, date and a time between 07:00 and 20:00.'; return; }
+    const name = document.getElementById('name').value.trim();
+    msg.textContent = `Thanks, ${name}! Your request was received. (Demo: no data is sent.)`;
+    form.reset();
+  });
+</script>
+</body>
+</html>
